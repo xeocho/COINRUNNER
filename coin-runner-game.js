@@ -1,5 +1,19 @@
-﻿        // Update DOM selectors for coin-runner specific IDs
-        const canvas = document.getElementById('c-coin-runner');
+// Coin Runner Game - Wait for DOM to be ready
+(function() {
+  'use strict';
+  
+  // Wait for DOM to be fully loaded
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initGame);
+  } else {
+    initGame();
+  }
+  
+  function initGame() {
+    console.log('🎮 Initializing Coin Runner game...');
+    
+    // Update DOM selectors for coin-runner specific IDs
+    const canvas = document.getElementById('c-coin-runner');
         const hudLevel = document.getElementById('hudLevel');
         const hudBanked = document.getElementById('hudBanked');
         const hudCarried = document.getElementById('hudCarried');
@@ -2730,4 +2744,6 @@ addEventListener('visibilitychange', () => {
 // Initialize upgrade shop display
 renderUpgradeShop();
 
-        console.log('âœ… Coin Runner game loaded successfully!');
+    console.log('✅ Coin Runner game loaded successfully!');
+  } // End initGame
+})(); // End IIFE
